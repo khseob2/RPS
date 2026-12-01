@@ -456,9 +456,11 @@ def is_quit_clicked(frame, click):
 
 GUIDE_LINES = [
     "P1 stands on the LEFT, P2 on the RIGHT",
+    "Show both hands until the hand check is done",
     "Click 3 / 5 / 7 to choose rounds",
     "Press SPACE, then show your hand at SHOW!",
-    "Click QUIT to end the game anytime",
+    "Press SPACE again for the next round",
+    "On the report, press G to see graphs",
 ]
 
 
@@ -470,7 +472,7 @@ def get_start_button(frame):
 
 
 def draw_guide(frame):
-    """게임 시작 전 안내 화면: 제목, 번호 붙은 사용법 4줄, START 버튼."""
+    """게임 시작 전 안내 화면: 제목, 번호 붙은 사용법(GUIDE_LINES), START 버튼."""
     h, w = frame.shape[:2]
     s = _ui_scale(frame)
     center_x = w // 2
@@ -485,8 +487,10 @@ def draw_guide(frame):
     num_r = int(16 * s)
     block_w = num_r * 2 + int(18 * s) + widest
     left = center_x - block_w // 2
+    # 줄 수가 늘어도 START 버튼(화면 높이 76% 지점)과 겹치지 않도록 줄 간격을 맞춘다
+    gap = min(0.08, 0.34 / len(GUIDE_LINES))
     for i, line in enumerate(GUIDE_LINES):
-        y = int(h * 0.38) + i * int(h * 0.08)
+        y = int(h * 0.36) + int(i * h * gap)
         cv2.circle(frame, (left + num_r, y), num_r, ACCENT, -1, AA)
         _text_mid(frame, str(i + 1), left + num_r, y, 0.6 * s, NAVY, max(1, int(2 * s)))
         tw, _ = _text_size(line, scale, max(1, int(2 * s)), FONT)
