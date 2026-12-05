@@ -157,7 +157,8 @@ def main():
                 countdown_start = ui.start_countdown()
             elif key == ord("g") and state == "OVER":
                 report_page = ui.next_report_page(report_page, report_graphs)
-            elif key == ord("r"):
+            elif key == ord("r") and state in ("PLAY", "OVER"):
+                # 손 인식 확인을 마친 뒤(대결·리포트 화면)에만 다시 하기. 안내·확인 화면에서는 무시
                 state, countdown_start, result_info = "SELECT", None, None
                 report_stats = None
                 frozen_frame = None
@@ -169,10 +170,6 @@ def main():
         for player in ["P1", "P2"]:
             for line in report[player]:
                 print(line)
-
-        records.show_hand_graph()
-        records.show_wins_graph()
-        records.show_win_rate_graph()
 
     finally:
         cap.release()
