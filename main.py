@@ -171,10 +171,6 @@ def main():
             for line in report[player]:
                 print(line)
 
-        records.show_hand_graph()
-        records.show_wins_graph()
-        records.show_win_rate_graph()
-
     finally:
         cap.release()
         tracker.close()
